@@ -32,8 +32,14 @@ jobs:
     - name: Export locked requirements
       run: uv export --frozen --all-packages --no-emit-workspace -o "$RUNNER_TEMP/requirements.txt"
 
+    # orjson 3.13.0 is the latest release with no fixed version; remove these ignores once orjson ships a fix.
     - name: Audit
-      run: uvx pip-audit==2.10.1 --strict --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+      run: >-
+        uvx pip-audit==2.10.1 --strict --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+        --ignore-vuln PYSEC-2026-4403
+        --ignore-vuln PYSEC-2026-4404
+        --ignore-vuln PYSEC-2026-4405
+        --ignore-vuln PYSEC-2026-4406
 
   node-dependencies:
     name: npm audit (worker)
